@@ -1,10 +1,25 @@
+import cartIcon from "./assets/images/icon-add-to-cart.svg";
+
 function App() {
   return (
     <div>
-      <h1>Desserts</h1>
-      Lorem ipsum dolor sit, amet consectetur adipisicing elit. Beatae unde quaerat similique repellendus quasi aut maiores, accusantium odio rem enim eum quis neque, atque numquam provident iusto maxime a blanditiis est libero ut expedita! Sed vitae eveniet omnis perspiciatis error, soluta facilis odit ipsum cum voluptatibus ullam itaque, dignissimos atque.
+      <div>
+        <button className="btn btn--primary btn--order">Start New Order</button>
+      </div>
+      <div className="button-group">
+        <button className="btn btn--primary btn--decrement"></button>
+        <span>2</span>
+        <button className="btn btn--primary btn--increment"></button>
+      </div>
+
+      <div>
+        <button className="btn btn--outline">
+          <img src={cartIcon} alt="" />
+          Add to Cart
+        </button>
+      </div>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
