@@ -15,13 +15,13 @@
 
 /* CUSTOM PROPERTIES */
 :root {
-  --clr-red: #c73a0f;
+  --clr-red: hsl(14, 86%, 42%);
   --clr-green: hsl(159, 69%, 38%);
 
   --clr-rose-50: hsl(20, 50%, 98%);
   --clr-rose-100: hsl(13, 31%, 94%);
   --clr-rose-300: hsl(14, 25%, 72%);
-  --clr-rose-400: hsl(7, 20%, 60%);
+  --clr-rose-400: hsl(6, 20%, 60%);
   --clr-rose-500: hsl(12, 20%, 44%);
   --clr-rose-900: hsl(14, 65%, 9%);
 
@@ -173,7 +173,8 @@ h3 {
 }
 
 .btn--increment,
-.btn--decrement {
+.btn--decrement,
+.btn--remove {
   outline: 1px solid var(--clr-neutral-100);
   width: 1.125rem;
   aspect-ratio: 1/1;
@@ -201,4 +202,33 @@ h3 {
 .btn--decrement:focus-visible {
   background-color: var(--clr-neutral-100);
   background-image: url(./assets/images/icon-decrement-primary.svg);
+}
+
+.btn--outline {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 100vw;
+  color: var(--clr-rose-900);
+  gap: .5rem;
+  justify-content: center;
+  border: 1px solid var(--clr-rose-400);
+  background-color: var(--clr-neutral-100);
+}
+
+.btn--outline:hover,
+.btn--outline:focus-visible {
+  border-color: var(--clr-red);
+  color: var(--clr-red);
+}
+
+.btn--remove {
+  background-image: url(./assets/images/icon-remove-item.svg);
+  background-size: 18px;
+  outline: 2px solid var(--clr-rose-400);
+}
+
+.btn--remove:hover,
+.btn--remove:focus-visible {
+  background-image: url(./assets/images/icon-remove-item-hover.svg);
+  outline-color: var(--clr-rose-900);
 }
