@@ -225,8 +225,10 @@ h3 {
 }
 
 .btn--remove {
+  padding: 0;
+  width: 1.125rem;
   background-image: url(./assets/images/icon-remove-item.svg);
-  background-size: 18px;
+  background-size: 10px;
   outline: 2px solid var(--clr-rose-400);
 }
 
@@ -247,7 +249,7 @@ h3 {
 
 @media (min-width: 37.5em) {
   .main-grid {
-    width: min(calc(100% - 5rem), 1200px);
+    width: min(calc(100% - 5rem), 1216px);
     margin: 2.5rem auto;
   }
 }
@@ -255,10 +257,13 @@ h3 {
 @media (min-width: 56.25em) {
   .main-grid {
     grid-template-columns: 2fr 1fr;
+    margin: 5.5rem auto;
   }
 
   .cart {
     grid-row: 1 / 3;
+    outline: 2px solid green;
+    align-self: start;
   }
  
  .products-list {
@@ -339,4 +344,94 @@ h3 {
 }
 
 /* CART */
+.cart {
+  outline: 2px solid green;
+  padding: 1.5rem;
+}
+
+.cart__title {
+  color: var(--clr-red);
+}
+
+.cart__info img {
+  margin: 2.5rem auto 1rem;
+}
+
+.cart__info-text {
+  font-weight: var(--fw-semibold);
+  text-align: center;
+}
+
+.cart__display {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.cart__items {
+  /* outline: 2px solid blue; */
+  display: grid;
+  gap: 1rem;
+}
+
+.cart__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: .875rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--clr-rose-100);
+}
+
+.item__name {
+  font-weight: var(--fw-semibold);
+  color: var(--clr-rose-900);
+  margin-bottom: .5rem;
+  
+}
+
+.item__info {
+  display: flex;
+  gap: .5rem;
+}
+
+.item__quantity {
+  color: var(--clr-red);
+  font-weight: var(--fw-semibold);
+}
+
+.item__total-price {
+  font-weight: var(--fw-semibold);
+}
+
+.order__summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--clr-rose-900);
+}
+
+.order__total {
+  font-weight: var(--fw-bold);
+  font-size: 1.5rem;
+}
+
+.delivery-info {
+  display: flex;
+  gap: .75rem;
+  justify-content: center;
+  font-size: .875rem;
+  background-color: var(--clr-rose-50);
+  border-radius: .5rem;
+  padding: 1rem;
+}
+
+.delivery-info img {
+  max-width: 1rem;
+}
+
+/* UTILITIES */
+.text--bold {
+  font-weight: var(--fw-semibold);
+}
 

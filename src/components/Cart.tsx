@@ -1,7 +1,53 @@
+import placeholderImage from '../assets/images/illustration-empty-cart.svg';
+import carbonIcon from '../assets/images/icon-carbon-neutral.svg';
 
 const Cart = () => {
+  const isEmpty = true;
+
   return (
-    <div className="cart">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Libero et adipisci est culpa laboriosam labore quod ut vero sit consequatur porro pariatur maiores earum omnis nesciunt commodi perspiciatis, quia incidunt dolores necessitatibus natus. Quam quidem sequi nesciunt culpa dignissimos commodi natus dolore velit! Obcaecati laboriosam eveniet soluta placeat nam saepe dolore tenetur quas deserunt accusantium repudiandae dolores voluptatibus, hic consequatur facilis error aperiam recusandae impedit libero, accusamus minus non cupiditate ratione? Deserunt non dolore voluptatibus corporis, sunt repellendus illum facilis delectus aliquam atque alias voluptate consequuntur nihil quo aut! Recusandae illo voluptate, alias in minus quia assumenda et molestiae cum, sit omnis odio veniam harum porro non nostrum, quibusdam accusamus provident facilis officia error aspernatur quisquam possimus! Similique repudiandae repellendus veniam magni neque eius quas officia fuga tenetur autem, necessitatibus accusamus dolor esse. Eaque temporibus doloremque ut ipsum, facilis a fugit velit ab dicta, inventore tempore dignissimos voluptates voluptas eum.</div>
+    <div className="cart">
+      <h2 className='cart__title'>Your Cart (0)</h2>
+      {isEmpty && <div className="cart__info">
+        <img src={placeholderImage} alt="" />
+        <p className="cart__info-text">Your added items will appear here</p>
+      </div>}
+      {!isEmpty && <div className='cart__display'>
+        <ul className="cart__items" role="list">
+          <li className="cart__item">
+            <div className="cart__item-content">
+              <p className="item__name">Classic Tiramisu</p>
+              <div className="item__info">
+                <p className='item__quantity'>1x</p>
+                <p className="item__unit-">@ $5.50</p>
+                <div className="item__total-price">$5.50</div>
+              </div>
+            </div>
+            <button className="btn btn--remove"></button>
+          </li>
+          <li className="cart__item">
+            <div className="cart__item-content">
+              <p className="item__name">Classic Tiramisu</p>
+              <div className="item__info">
+                <p className='item__quantity'>1x</p>
+                <p className="item__unit-">@ $5.50</p>
+                <div className="item__total-price">$5.50</div>
+              </div>
+            </div>
+            <button className="btn btn--remove"></button>
+          </li>
+        </ul>
+        <div className="order__summary">
+          <p>Order Total</p>
+          <p className="order__total">$46.50</p>
+        </div>
+        <div className="delivery-info">
+          <img src={carbonIcon} alt="" />
+          <p>This is a <span className="text--bold">cabon-neutral</span> delivery</p>
+        </div>
+        <button className="btn btn--primary btn--order">Confirm Order</button>
+      </div>}
+
+    </div>
   )
 }
 
