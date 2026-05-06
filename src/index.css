@@ -108,7 +108,6 @@ body {
   font-family: var(--ff-primary);
   font-size: 1rem;
   color: var(--clr-rose-500);
-  padding: 1rem;
 }
 
 h1, h2, h3 {
@@ -169,6 +168,8 @@ h3 {
   background-color: var(--clr-red);
   border-radius: 100vw;
   gap: .5rem;
+  justify-content: space-between;
+  align-items: center;
   cursor: pointer;
 }
 
@@ -214,6 +215,7 @@ h3 {
   border: 1px solid var(--clr-rose-400);
   background-color: var(--clr-neutral-100);
   padding: .875em 2em;
+  white-space: nowrap;
 }
 
 .btn--outline:hover,
@@ -238,28 +240,76 @@ h3 {
 .main-grid {
   display: grid;
   gap: 2rem;
+  width: min(calc(100% - 3rem), 500px);
+  margin: 1.5rem auto;
+  outline: 2px solid red;
+}
+
+@media (min-width: 37.5em) {
+  .main-grid {
+    width: min(calc(100% - 5rem), 1200px);
+    margin: 2.5rem auto;
+  }
+}
+
+@media (min-width: 56.25em) {
+  .main-grid {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .cart {
+    grid-row: 1 / 3;
+  }
+ 
+ .products-list {
+    grid-row: 2 / 3;
+  }
 }
 
 /* PRODUCT CARD */
 .products-list {
   outline: 2px solid blue;
   display: grid;
-  gap: 1.5rem;
-}
-
-.product__image-container {
-  position: relative;
+  gap: 2rem 1.5rem;
 }
 
 .product {
   /* outline: 2px solid darkred; */
 }
 
-.product .btn {
+.product.is-added .product__image-container {
+  outline: 2px solid var(--clr-red);
+}
+
+.product__image-container {
+  position: relative;
+  border-radius: .5rem;
+}
+
+.product__image {
+  border-radius: .5rem;
+}
+
+.product .btn--outline,
+.product .button-group {
   position: absolute;
   top: 100%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%)
+}
+
+.product .button-group {
+  display: none;
+}
+
+.product.is-added .btn--outline {
+  display: none
+}
+
+.product.is-added .button-group {
+  display: inline-flex;
+  width: 80%;
+  max-width: 10rem;
 }
 
 .product__content {
@@ -281,3 +331,12 @@ h3 {
   color: var(--clr-red);
   font-weight: var(--fw-semibold);
 }
+
+@media (min-width: 37.5em) {
+  .products-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* CART */
+

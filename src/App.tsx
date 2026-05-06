@@ -5,7 +5,7 @@ import ProductsList from "./components/ProductsList";
 function App() {
   return (
     <main className="main-grid">
-      <h1>Desserts</h1>
+      <h1 className="title">Desserts</h1>
       <ProductsList />
       <Cart />
       <ConfirmationModal />
