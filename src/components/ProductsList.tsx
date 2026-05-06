@@ -4,7 +4,7 @@ const ProductsList = () => {
   const { products } = useProducts();
 
   return (
-    <ul>
+    <ul role="list">
       {products.map((p, i) => <li key={i}>{p.name}</li>)}
     </ul>
   )

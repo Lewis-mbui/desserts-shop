@@ -1,11 +1,16 @@
 import cartIcon from "./assets/images/icon-add-to-cart.svg";
+import Cart from "./components/Cart";
+import ConfirmationModal from "./components/ConfirmationModal";
 import ProductsList from "./components/ProductsList";
 
 function App() {
   return (
-    <div>
+    <main>
+      <h1>Desserts</h1>
       <ProductsList />
-    </div>
+      <Cart />
+      <ConfirmationModal />
+    </main>
   );
 }
 
