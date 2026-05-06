@@ -1,6 +1,6 @@
 import { createContext, useEffect, useState, type ReactNode } from "react";
 
-interface Product {
+export interface Product {
   id: string;
   name: string;
   category: string;
