@@ -1,3 +1,5 @@
+import useCart from "../hooks/useCart";
+
 interface Props {
   id: string;
   name: string;
@@ -5,7 +7,8 @@ interface Props {
   price: number;
 }
 
-const CartItem = ({ name, quantity, price }: Props) => {
+const CartItem = ({ name, quantity, price, id }: Props) => {
+  const { dispatch } = useCart();
   const priceString = price.toFixed(2);
   const totalPriceString = (price * quantity).toFixed(2)
 
@@ -19,7 +22,7 @@ const CartItem = ({ name, quantity, price }: Props) => {
           <div className="item__total-price">${totalPriceString}</div>
         </div>
       </div>
-      <button className="btn btn--remove"></button>
+      <button onClick={() => dispatch({ type: 'REMOVE', id })} className="btn btn--remove"></button>
     </li>
   )
 }
