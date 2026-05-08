@@ -539,9 +539,16 @@ h3 {
   .confirmation {
     inset: auto;
     width: calc(100% - 80px);
+    max-width: 680px;
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
+  }
+}
+
+@media (min-width: 56.25em) {
+  .confirmation {
+    max-width: 592px;
   }
 }
 
