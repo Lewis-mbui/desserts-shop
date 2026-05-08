@@ -1,6 +1,6 @@
 import { createContext, useEffect, useReducer, type Dispatch, type ReactNode } from "react";
 
-interface CartItem {
+export interface CartItem {
   id: string;
   name: string;
   quantity: number;
@@ -39,19 +39,23 @@ export const CartContext = createContext<CartContextType | null>(null)
 interface Props { children: ReactNode }
 
 const CartProvider = ({ children }: Props) => {
-  const [state, dispatch] = useReducer(reducer, { cart: [] });
-
-  useEffect(() => {
+  const initializer = (): State => {
     const saved = localStorage.getItem('cart');
 
     if (saved) {
-      const cart = JSON.parse(saved) as CartItem[];
-      dispatch({ type: 'INIT', cart })
+      return {
+        cart: JSON.parse(saved)
+      };
     }
-  }, [])
+
+    return { cart: [] };
+  };
+
+  const [state, dispatch] = useReducer(reducer, undefined, initializer);
 
   useEffect(() => {
     localStorage.setItem('cart', JSON.stringify(state.cart));
+    // console.log('saved');
   }, [state.cart])
 
   return (
