@@ -147,6 +147,10 @@ h3 {
   cursor: pointer;
 }
 
+.button-group {
+  padding: .875em 1em; 
+}
+
 .btn--primary {
   background-color: var(--clr-red);
   color: var(--clr-neutral-100);
