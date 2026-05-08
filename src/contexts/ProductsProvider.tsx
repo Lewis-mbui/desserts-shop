@@ -6,7 +6,7 @@ export interface Product {
   category: string;
   price: number;
   image: {
-    thumnbnail: string;
+    thumbnail: string;
     mobile: string;
     tablet: string;
     desktop: string;

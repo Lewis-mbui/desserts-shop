@@ -1,9 +1,14 @@
 import { useRef } from "react";
 import confirmedIcon from "../assets/images/icon-order-confirmed.svg";
+import useCart from "../hooks/useCart";
+import ConfirmationItem from "./ConfirmationItem";
+import getTotalAmount from "../utils/getTotalAmount";
 
 
 const ConfirmationModal = () => {
   const modalRef = useRef<HTMLDialogElement>(null);
+  const { state: { cart } } = useCart();
+  const totalAmountStr = getTotalAmount(cart).toFixed(2);
 
   return (
     <>
@@ -15,36 +20,11 @@ const ConfirmationModal = () => {
         </header>
         <section className="confirmation__details">
           <ul className="confirmation__products-list" role="list">
-            <li className="confirmation__item">
-              <div className="confirmation__item-image-container">
-                <img className="confirmation__image" src="images/image-tiramisu-thumbnail.jpg" alt="" />
-              </div>
-              <div className="confirmation__item-info">
-                <p className="confirmation__item-name">Classic Tiramisu</p>
-                <div className="confirmation__pricing">
-                  <p className="confirmation__quantity">1x</p>
-                  <p className="confirmation__unit-price">@5.50</p>
-                </div>
-              </div>
-              <p className="confirmation__total">$5.50</p>
-            </li>
-            <li className="confirmation__item">
-              <div className="confirmation__item-image-container">
-                <img className="confirmation__image" src="images/image-creme-brulee-thumbnail.jpg" alt="" />
-              </div>
-              <div className="confirmation__item-info">
-                <p className="confirmation__item-name">Vanilla Bean Crème Brûlée</p>
-                <div className="confirmation__pricing">
-                  <p className="confirmation__quantity">4x</p>
-                  <p className="confirmation__unit-price">@7.00</p>
-                </div>
-              </div>
-              <p className="confirmation__total">$28.00</p>
-            </li>
+            {cart.map(item => <ConfirmationItem key={item.id} id={item.id} quantity={item.quantity} price={item.price} name={item.name} />)}
           </ul>
           <div className="confirmation__summary">
             <p>Order Total</p>
-            <p className="confirmation__sum">$46.50</p>
+            <p className="confirmation__sum">${totalAmountStr}</p>
           </div>
         </section>
         <button onClick={() => modalRef.current?.close()} className="btn btn--primary btn--order">Start New Order</button>

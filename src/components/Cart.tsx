@@ -12,6 +12,12 @@ const Cart = () => {
   const totalCount = getCartCount(cart);
   const totalAmountStr = getTotalAmount(cart).toFixed(2);
 
+  const handleConfirmOrder = () => {
+    const confirmDialog = document.querySelector('.confirmation') as HTMLDialogElement;
+
+    confirmDialog.showModal();
+  }
+
   return (
     <div className="cart">
       <h2 className='cart__title'>Your Cart ({totalCount})</h2>
@@ -31,7 +37,7 @@ const Cart = () => {
           <img src={carbonIcon} alt="" />
           <p>This is a <span className="text--bold">cabon-neutral</span> delivery</p>
         </div>
-        <button className="btn btn--primary btn--order">Confirm Order</button>
+        <button onClick={handleConfirmOrder} className="btn btn--primary btn--order">Confirm Order</button>
       </div>}
 
     </div>

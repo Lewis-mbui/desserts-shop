@@ -465,7 +465,6 @@ h3 {
 .confirmation__details {
   display: grid;
   gap: 1.5rem;
-  outline: 2px solid green;
   background-color: var(--clr-rose-50);
   padding: 1.5rem;
   border-radius: .5rem;
