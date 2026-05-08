@@ -3,11 +3,14 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import ProductsProvider from './contexts/ProductsProvider.tsx'
+import CartProvider from './contexts/CartProvider.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ProductsProvider>
-      <App />
+      <CartProvider>
+        <App />
+      </CartProvider>
     </ProductsProvider>
   </StrictMode>,
 )

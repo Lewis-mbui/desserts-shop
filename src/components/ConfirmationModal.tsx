@@ -5,16 +5,8 @@ import confirmedIcon from "../assets/images/icon-order-confirmed.svg";
 const ConfirmationModal = () => {
   const modalRef = useRef<HTMLDialogElement>(null);
 
-  const handleClick = () => {
-    if (!modalRef.current) return;
-
-    const modal = modalRef.current;
-    modal.showModal();
-  }
-
   return (
     <>
-      <button onClick={handleClick}>open modal</button>
       <dialog ref={modalRef} className="confirmation">
         <header className="confirmation-intro">
           <img src={confirmedIcon} alt="" />

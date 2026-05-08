@@ -1,10 +1,13 @@
 import type { Product } from "../contexts/ProductsProvider"
 import cartIcon from '../assets/images/icon-add-to-cart.svg';
+import useCart from "../hooks/useCart";
 
 type Props = Product;
 
 const ProductCard = ({ id, image, name, category, price }: Props) => {
   const { mobile, tablet, desktop } = image;
+
+  const { dispatch } = useCart();
 
   return (
     <li className="product">
@@ -14,7 +17,7 @@ const ProductCard = ({ id, image, name, category, price }: Props) => {
           <source media="(width >= 600px)" srcSet={tablet} />
           <img className="product__image" src={mobile} alt={`A picture of a ${name}`} />
         </picture>
-        <button className="btn btn--outline">
+        <button onClick={() => dispatch({ type: "ADD", item: { id, name, price } })} className="btn btn--outline">
           <img src={cartIcon} alt="" />
           Add to Cart
         </button>
