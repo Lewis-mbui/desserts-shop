@@ -15,6 +15,7 @@ type Action = { type: 'INIT', cart: CartItem[] }
   | { type: 'ADD', item: { id: string, name: string, price: number } }
   | { type: 'DECREMENT', id: string }
   | { type: 'REMOVE', id: string }
+  | { type: 'RESET' };
 
 const reducer = (state: State, action: Action): State => {
   switch (action.type) {
@@ -30,6 +31,8 @@ const reducer = (state: State, action: Action): State => {
       return { ...state, cart: state.cart.map(item => item.id === action.id ? { ...item, quantity: item.quantity - 1 } : item) }
     case ('REMOVE'):
       return { ...state, cart: state.cart.filter(item => item.id !== action.id) }
+    case ('RESET'):
+      return { ...state, cart: [] };
 
     default: return state;
   }
